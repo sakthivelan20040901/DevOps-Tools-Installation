@@ -1,0 +1,35 @@
+# -------------------------------------------------------------
+# JENKINS INSTALLATION ON UBUNTU (CORRECTED FOR 2026 GPG KEYS)
+# -------------------------------------------------------------
+
+# Step 1: Update system packages and install Java 21
+sudo apt update
+sudo apt install openjdk-21-jdk -y
+
+# Step 2: Download the updated Jenkins repository signing key
+sudo wget -O /usr/share/keyrings/jenkins-keyring.asc https://jenkins.io
+
+# Step 3: Add the official Jenkins repository entry linked to the key
+echo "deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] https://jenkins.io binary/" | sudo tee /etc/apt/sources.list.d/jenkins.list > /dev/null
+
+# Step 4: Clear the package manager cache and update the package list
+sudo apt clean
+sudo apt update
+
+# Step 5: Install Jenkins
+sudo apt install jenkins -y
+
+# Step 6: Start and enable the Jenkins service
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
+
+# Step 7: Verify the service is running properly
+sudo systemctl status jenkins
+
+# -------------------------------------------------------------
+# POST-INSTALLATION INSTRUCTIONS
+# -------------------------------------------------------------
+# 1. Access the web dashboard via: http://your_server_ip:8080
+# 2. Retrieve your temporary admin setup password using:
+#    sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+# -------------------------------------------------------------
